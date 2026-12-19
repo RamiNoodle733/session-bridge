@@ -636,10 +636,7 @@ def uninstall(
     purge_data: bool = False,
 ) -> Dict[str, Any]:
     h = _resolve_home(home)
-    targets = [c.strip().lower() for c in clients] if clients else list(SUPPORTED_CLIENTS)
-    for c in targets:
-        if c not in SUPPORTED_CLIENTS:
-            raise ValueError(f"Unsupported client {c!r}; choose from {SUPPORTED_CLIENTS}")
+    targets = _normalize_clients(clients, h) if clients else list(SUPPORTED_CLIENTS)
 
     handlers = {
         "claude": _uninstall_claude,

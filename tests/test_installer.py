@@ -83,3 +83,11 @@ def test_install_doctor_uninstall_all_clients(tmp_home) -> None:
     for cname in ("claude", "antigravity", "codex", "gemini"):
         assert doc_after["clients"][cname]["mcp"] is False
         assert doc_after["clients"][cname]["skill"] is False
+
+
+def test_uninstall_all_expands_to_supported_clients(tmp_home) -> None:
+    home = tmp_home["home"]
+    result = installer.uninstall(home=home, clients=["all"], dry_run=True)
+
+    assert [entry["client"] for entry in result["clients"]] == list(installer.SUPPORTED_CLIENTS)
+    assert result == installer.uninstall(home=home, dry_run=True)
